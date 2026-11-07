@@ -79,7 +79,7 @@ export async function getAdminLogs() {
     SELECT id::int AS id, email, ip, action, target, created_at FROM admin_logs ORDER BY created_at DESC LIMIT 30`
 }
 
-export async function logAdmin(ip: string, action: string, target: string) {
-  // 배포 후엔 Cloudflare Access JWT의 email을 기록
-  await sql`INSERT INTO admin_logs (email, ip, action, target) VALUES (${'local'}, ${ip}, ${action}, ${target})`
+/** email = proxy.ts가 Cloudflare Access JWT 검증 후 넣어준 x-admin-email */
+export async function logAdmin(email: string | null, ip: string, action: string, target: string) {
+  await sql`INSERT INTO admin_logs (email, ip, action, target) VALUES (${email}, ${ip}, ${action}, ${target})`
 }

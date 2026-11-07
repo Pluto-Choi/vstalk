@@ -13,6 +13,6 @@ export async function POST(req: NextRequest, ctx: RouteContext<'/api/admin/comme
       ? await sql`UPDATE comments SET status = 'visible', reviewed_at = now() WHERE id = ${id} AND status <> 'deleted' RETURNING 1`
       : await sql`UPDATE comments SET status = 'deleted', deleted_at = now(), reviewed_at = now() WHERE id = ${id} AND status <> 'deleted' RETURNING 1`
   if (!r.length) return json({ error: '이미 처리된 댓글이에요' }, 409)
-  await logAdmin(getIp(req), `comment.${action}`, `#${id}`)
+  await logAdmin(req.headers.get('x-admin-email'), getIp(req), `comment.${action}`, `#${id}`)
   return json({ ok: true })
 }

@@ -11,6 +11,6 @@ export async function POST(req: NextRequest) {
   if (action === 'block')
     await sql`INSERT INTO blocked_ips (ip, reason) VALUES (${target}, ${typeof reason === 'string' && reason ? reason.slice(0, 100) : null}) ON CONFLICT DO NOTHING`
   else await sql`DELETE FROM blocked_ips WHERE ip = ${target}`
-  await logAdmin(getIp(req), `ip.${action}`, target)
+  await logAdmin(req.headers.get('x-admin-email'), getIp(req), `ip.${action}`, target)
   return json({ ok: true })
 }

@@ -19,6 +19,6 @@ export async function POST(req: NextRequest) {
       : await sql`INSERT INTO topics (date, option_a, option_b) VALUES (${date}, ${optA}, ${optB})
           ON CONFLICT (date) DO UPDATE SET option_a = EXCLUDED.option_a, option_b = EXCLUDED.option_b RETURNING 1`
   if (!r.length) return json({ error: '오늘 주제는 이미 공개 중이라 바꿀 수 없어요' }, 409)
-  await logAdmin(getIp(req), 'topic.save', `${date} ${optA} vs ${optB}`)
+  await logAdmin(req.headers.get('x-admin-email'), getIp(req), 'topic.save', `${date} ${optA} vs ${optB}`)
   return json({ ok: true })
 }

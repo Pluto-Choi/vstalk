@@ -178,11 +178,14 @@ export async function toggleCommentLike(anonId: string, id: number) {
   return r
 }
 
-/** 신고 1인 1회, 누적 5회면 자동 숨김 (관리자가 복구한 댓글은 다시 자동 숨김 안 함) */
+/** 신고 1인 1회, 누적 5회면 자동 숨김 (관리자가 복구한 댓글은 다시 자동 숨김 안 함)
+ *  쿠키만 지우면 anon_id가 새로 생기므로, 같은 IP의 신고는 1번만 센다 (혼자 5번 신고해 숨기기 방지) */
 export async function reportComment(anonId: string, id: number, ip: string) {
   const c = await isActiveComment(id)
   if (!c) return { error: '신고할 수 없는 댓글이에요' }
   if (c.anon_id === anonId) return { error: '내 댓글은 신고할 수 없어요' }
+  const [sameIp] = await sql`SELECT 1 FROM reports WHERE comment_id = ${id} AND ip = ${ip}`
+  if (sameIp) return { error: '이미 신고한 댓글이에요' }
   const [ins] = await sql`INSERT INTO reports (comment_id, anon_id, ip) VALUES (${id}, ${anonId}, ${ip}) ON CONFLICT DO NOTHING RETURNING 1`
   if (!ins) return { error: '이미 신고한 댓글이에요' }
   await sql`

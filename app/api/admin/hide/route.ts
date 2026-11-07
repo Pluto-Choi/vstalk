@@ -10,6 +10,6 @@ export async function POST(req: NextRequest) {
   if (typeof hidden !== 'boolean') return json({ error: '잘못된 요청이에요' }, 400)
   const r = await sql`UPDATE topics SET hidden = ${hidden} WHERE date = ${kstDate()} RETURNING 1`
   if (!r.length) return json({ error: '오늘 등록된 주제가 없어요' }, 404)
-  await logAdmin(getIp(req), hidden ? 'topic.hide' : 'topic.unhide', kstDate())
+  await logAdmin(req.headers.get('x-admin-email'), getIp(req), hidden ? 'topic.hide' : 'topic.unhide', kstDate())
   return json({ ok: true })
 }

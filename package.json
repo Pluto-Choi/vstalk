@@ -11,6 +11,7 @@
     "db:seed": "node --env-file=.env.local scripts/db-init.mjs --seed"
   },
   "dependencies": {
+    "jose": "^6.2.15",
     "next": "16.4.5",
     "postgres": "^4.0.0",
     "react": "19.3.0",
