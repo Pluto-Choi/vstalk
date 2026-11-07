@@ -1,6 +1,6 @@
 // 시간대별 방문·투표 (같은 단위=명 → 한 축, 묶음 막대)
 const VISIT = '#e5a50a'
-const VOTE = '#3e63dd'
+const VOTE = '#12a594'
 
 export default function HourlyChart({ data }: { data: { hour: number; visits: number; votes: number }[] }) {
   const max = Math.max(1, ...data.map((d) => Math.max(d.visits, d.votes)))

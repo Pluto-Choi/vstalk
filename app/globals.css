@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-side-a: #e5484d;
-  --color-side-b: #3e63dd;
+  --color-side-a: #f76b15; /* 오렌지 — 빨강·파랑은 정당 색으로 읽혀서 교체(11-08) */
+  --color-side-b: #12a594; /* 청록(틸) */
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
 
