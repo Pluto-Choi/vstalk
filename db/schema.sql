@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS reports (
   created_at  timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (comment_id, anon_id)           -- 1인 1회
 );
+CREATE UNIQUE INDEX IF NOT EXISTS reports_comment_ip ON reports (comment_id, ip);  -- 같은 IP 1회 (동시 요청 대비, NULL=파기된 IP는 중복 허용)
 
 CREATE TABLE IF NOT EXISTS visits (
   topic_date  date NOT NULL,
@@ -76,7 +77,6 @@ CREATE TABLE IF NOT EXISTS visits (
 CREATE TABLE IF NOT EXISTS inquiries (
   id          bigserial PRIMARY KEY,
   body        text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 1000),
-  email       text,
   ip          text NOT NULL,
   created_at  timestamptz NOT NULL DEFAULT now()
 );

@@ -8,7 +8,6 @@ export async function POST(req: NextRequest) {
   const { body } = await req.json().catch(() => ({}))
   const text = typeof body === 'string' ? body.trim() : ''
   if (!text || text.length > 1000) return json({ error: '건의 내용은 1~1000자로 써주세요' }, 400)
-  // 건의하기는 답장용 이메일을 받지 않는다(11-08). inquiries.email 칸은 예전 데이터 호환용으로만 남김
-  const r = await addInquiry(text, null, ip)
+  const r = await addInquiry(text, ip)
   return 'error' in r ? json(r, 429) : json(r)
 }

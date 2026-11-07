@@ -134,8 +134,8 @@
 - `topic_likes` — topic_date · anon_id — UNIQUE, 취소 = 행 삭제
 - `comments` — id · topic_date · anon_id · nickname · side(A/B) · body(≤200) · like_count · report_count · status(visible/hidden/deleted) · deleted_at · created_at
 - `comment_likes` — comment_id · anon_id — UNIQUE
-- `reports` — comment_id · anon_id — UNIQUE (1인 1회), 5개 도달 시 status=hidden
-- `inquiries` — id · body · email(선택) · ip · created_at
+- `reports` — comment_id · anon_id — UNIQUE (1인 1회) + (comment_id, ip) UNIQUE (같은 IP 1회), 5개 도달 시 status=hidden
+- `inquiries` — id · body · ip · created_at (이메일은 11-08부터 받지 않음)
 - `nicknames` — topic_date · anon_id · nickname — 그날 VS 안에서 닉네임 고정
 - `blocked_ips` — ip · reason · created_at
 

@@ -171,7 +171,8 @@ export async function likeComment(anonId: string, id: number) {
 }
 
 /** 신고 1인 1회, 누적 5회면 자동 숨김 (관리자가 복구한 댓글은 다시 자동 숨김 안 함)
- *  쿠키만 지우면 anon_id가 새로 생기므로, 같은 IP의 신고는 1번만 센다 (혼자 5번 신고해 숨기기 방지) */
+ *  쿠키만 지우면 anon_id가 새로 생기므로, 같은 IP의 신고는 1번만 센다 (혼자 5번 신고해 숨기기 방지)
+ *  동시 요청은 SELECT 확인을 같이 통과하므로 reports_comment_ip 유니크 인덱스 + ON CONFLICT로 막는다 */
 export async function reportComment(anonId: string, id: number, ip: string) {
   const c = await isActiveComment(id)
   if (!c) return { error: '신고할 수 없는 댓글이에요' }
@@ -188,10 +189,10 @@ export async function reportComment(anonId: string, id: number, ip: string) {
 }
 
 /** 건의: 같은 IP 하루 1회 (안내 문구는 없앴지만 도배 방지로 서버 제한은 유지) */
-export async function addInquiry(body: string, email: string | null, ip: string) {
+export async function addInquiry(body: string, ip: string) {
   const [recent] = await sql`SELECT 1 FROM inquiries WHERE ip = ${ip} AND created_at > now() - interval '1 day'`
   if (recent) return { error: '건의는 하루에 한 번만 보낼 수 있어요' }
-  await sql`INSERT INTO inquiries (body, email, ip) VALUES (${body}, ${email}, ${ip})`
+  await sql`INSERT INTO inquiries (body, ip) VALUES (${body}, ${ip})`
   return { ok: true }
 }
 

@@ -135,7 +135,7 @@ async function Admin() {
                 <li key={q.id} className="py-3 text-sm">
                   <p className="flex items-center justify-between text-xs text-black/40">
                     <span>
-                      {fmt(q.created_at)} · {q.email ?? '이메일 없음'} · {q.ip ?? 'IP 파기됨'}
+                      {fmt(q.created_at)} · {q.ip ?? 'IP 파기됨'}
                     </span>
                     {q.answered_at ? <span>처리 완료 {fmt(q.answered_at)} · 30일 뒤 파기</span> : <AnsweredButton id={q.id} />}
                   </p>

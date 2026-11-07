@@ -66,5 +66,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\.(?:png|jpg|svg|ico)$).*)'],
+  // 정적 파일은 _next와 favicon.ico뿐(public 폴더 없음). 확장자로 제외하면 /api/admin/comments/1.png 같은 경로가 인증을 건너뛰므로 쓰지 않는다
+  matcher: ['/((?!_next/static|_next/image|favicon\.ico$).*)'],
 }
