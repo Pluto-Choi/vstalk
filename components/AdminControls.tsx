@@ -21,23 +21,25 @@ function useAdminPost() {
   return { post, busy }
 }
 
-export function TopicForm({ date, a, b }: { date: string; a: string; b: string }) {
+export function TopicForm({ date, q, a, b }: { date: string; q: string; a: string; b: string }) {
   const { post, busy } = useAdminPost()
+  const [question, setQ] = useState(q)
   const [optA, setA] = useState(a)
   const [optB, setB] = useState(b)
-  const changed = optA !== a || optB !== b
+  const changed = question !== q || optA !== a || optB !== b
   return (
     <form
-      className="flex items-center gap-2"
+      className="flex flex-wrap items-center gap-2"
       onSubmit={(e) => {
         e.preventDefault()
-        post('/api/admin/topics', { date, a: optA, b: optB })
+        post('/api/admin/topics', { date, q: question, a: optA, b: optB })
       }}
     >
+      <input value={question} onChange={(e) => setQ(e.target.value)} maxLength={40} placeholder="주제 (예: 둘이 싸우면 누가 이길까?)" className="w-full rounded-lg border border-black/15 px-2 py-1" />
       <input value={optA} onChange={(e) => setA(e.target.value)} maxLength={30} placeholder="선택지 A" className="w-32 rounded-lg border border-black/15 px-2 py-1" />
       <span className="text-black/30">vs</span>
       <input value={optB} onChange={(e) => setB(e.target.value)} maxLength={30} placeholder="선택지 B" className="w-32 rounded-lg border border-black/15 px-2 py-1" />
-      <button disabled={busy || !changed || !optA.trim() || !optB.trim()} className="rounded-lg bg-black px-3 py-1 text-white disabled:opacity-20">
+      <button disabled={busy || !changed || !question.trim() || !optA.trim() || !optB.trim()} className="rounded-lg bg-black px-3 py-1 text-white disabled:opacity-20">
         {a ? '수정' : '등록'}
       </button>
     </form>

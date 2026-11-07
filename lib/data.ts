@@ -7,7 +7,7 @@ export const REPORT_HIDE_THRESHOLD = 5
 export const COMMENT_PAGE_SIZE = 30
 
 export type Choice = 'A' | 'B'
-export type Topic = { date: string; option_a: string; option_b: string; hidden: boolean }
+export type Topic = { date: string; question: string; option_a: string; option_b: string; hidden: boolean }
 export type Counts = { a: number; b: number }
 export type TodayState = {
   topic: Topic
@@ -37,7 +37,7 @@ export async function isBlocked(ip: string) {
 
 /** 오늘 공개 중인 VS. 없거나 긴급 숨김이면 null → 휴무(블러) 화면 */
 export async function getOpenTopic(): Promise<Topic | null> {
-  const [t] = await sql<Topic[]>`SELECT date, option_a, option_b, hidden FROM topics WHERE date = ${kstDate()}`
+  const [t] = await sql<Topic[]>`SELECT date, question, option_a, option_b, hidden FROM topics WHERE date = ${kstDate()}`
   return t && !t.hidden ? t : null
 }
 
@@ -203,12 +203,12 @@ export async function addInquiry(body: string, email: string | null, ip: string)
   return { ok: true }
 }
 
-export type RankItem = { date: string; option_a: string; option_b: string; likes: number; a: number; b: number }
+export type RankItem = { date: string; question: string; option_a: string; option_b: string; likes: number; a: number; b: number }
 
 /** 순위: 지난 VS 중 누적 추천 상위 3 */
 export async function getRanking() {
   return sql<RankItem[]>`
-    SELECT t.date, t.option_a, t.option_b,
+    SELECT t.date, t.question, t.option_a, t.option_b,
       (SELECT count(*)::int FROM topic_likes l WHERE l.topic_date = t.date) AS likes,
       (SELECT count(*)::int FROM votes v WHERE v.topic_date = t.date AND v.choice = 'A') AS a,
       (SELECT count(*)::int FROM votes v WHERE v.topic_date = t.date AND v.choice = 'B') AS b

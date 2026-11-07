@@ -72,9 +72,10 @@ async function Admin() {
                   </td>
                   <td className="pr-4">
                     {editable ? (
-                      <TopicForm date={d.date} a={d.topic?.option_a ?? ''} b={d.topic?.option_b ?? ''} />
+                      <TopicForm date={d.date} q={d.topic?.question ?? ''} a={d.topic?.option_a ?? ''} b={d.topic?.option_b ?? ''} />
                     ) : d.topic ? (
                       <span>
+                        {d.topic.question && <span className="block text-xs text-black/40">{d.topic.question}</span>}
                         {d.topic.option_a} <span className="text-black/30">vs</span> {d.topic.option_b}
                         {d.topic.hidden && <span className="ml-2 rounded bg-black px-1.5 py-0.5 text-xs text-white">숨김</span>}
                       </span>

@@ -4,15 +4,15 @@ import { kstDate } from './kst'
 export type AdminDay = {
   date: string
   offset: number // -1 어제, 0 오늘, 1~3 미래
-  topic: { option_a: string; option_b: string; hidden: boolean } | null
+  topic: { question: string; option_a: string; option_b: string; hidden: boolean } | null
   stats: { visitors: number; a: number; b: number; comments: number; likes: number } | null
 }
 
 /** 어제 · 오늘 · 내일 · 모레 · 글피 */
 export async function getAdminDays(): Promise<AdminDay[]> {
   const dates = [-1, 0, 1, 2, 3].map((o) => ({ date: kstDate(o), offset: o }))
-  const rows = await sql<{ date: string; option_a: string; option_b: string; hidden: boolean; visitors: number; a: number; b: number; comments: number; likes: number }[]>`
-    SELECT t.date, t.option_a, t.option_b, t.hidden,
+  const rows = await sql<{ date: string; question: string; option_a: string; option_b: string; hidden: boolean; visitors: number; a: number; b: number; comments: number; likes: number }[]>`
+    SELECT t.date, t.question, t.option_a, t.option_b, t.hidden,
       (SELECT count(*)::int FROM visits x WHERE x.topic_date = t.date) AS visitors,
       (SELECT count(*)::int FROM votes v WHERE v.topic_date = t.date AND v.choice = 'A') AS a,
       (SELECT count(*)::int FROM votes v WHERE v.topic_date = t.date AND v.choice = 'B') AS b,
@@ -24,7 +24,7 @@ export async function getAdminDays(): Promise<AdminDay[]> {
     return {
       date,
       offset,
-      topic: r ? { option_a: r.option_a, option_b: r.option_b, hidden: r.hidden } : null,
+      topic: r ? { question: r.question, option_a: r.option_a, option_b: r.option_b, hidden: r.hidden } : null,
       stats: r && offset <= 0 ? { visitors: r.visitors, a: r.a, b: r.b, comments: r.comments, likes: r.likes } : null,
     }
   })

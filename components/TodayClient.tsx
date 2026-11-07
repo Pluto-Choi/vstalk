@@ -11,7 +11,10 @@ export default function TodayClient() {
   useEffect(() => {
     fetch('/api/today')
       .then((r) => r.json())
-      .then((d) => setState(d.rest ? 'rest' : d))
+      .then((d) => {
+        setState(d.rest ? 'rest' : d)
+        if (!d.rest && d.topic.question) document.title = `${d.topic.question} — VS톡`
+      })
   }, [])
 
   if (!state) return <div className="h-80 animate-pulse rounded-3xl bg-white" />

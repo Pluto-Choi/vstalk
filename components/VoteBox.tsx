@@ -38,6 +38,7 @@ export default function VoteBox({ initial }: { initial: TodayState }) {
     <>
       <section className="rounded-3xl bg-white p-10 shadow-sm">
         <p className="text-center text-sm font-medium text-black/40">{formatDate(topic.date)} · 오늘의 VS</p>
+        {topic.question && <h1 className="mt-3 text-center text-2xl font-bold">{topic.question}</h1>}
 
         <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
           <OptionButton label={topic.option_a} side="A" myVote={myVote} disabled={busy} onClick={() => vote('A')} />

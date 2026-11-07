@@ -33,7 +33,7 @@ async function RankingList() {
             <div className="flex items-center gap-3">
               <span className="text-3xl">{MEDALS[i]}</span>
               <div>
-                <p className="text-xs text-black/40">{t.date.replaceAll('-', '.')}</p>
+                <p className="text-xs text-black/40">{t.date.replaceAll('-', '.')}{t.question && ` · ${t.question}`}</p>
                 <p className="text-xl font-bold">
                   <span className="text-side-a">{t.option_a}</span> <span className="text-black/25">vs</span> <span className="text-side-b">{t.option_b}</span>
                 </p>

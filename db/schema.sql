@@ -2,6 +2,7 @@
 
 CREATE TABLE IF NOT EXISTS topics (
   date        date PRIMARY KEY,               -- KST 날짜
+  question    text NOT NULL DEFAULT '',       -- VS의 주제 (예: 둘이 싸우면 누가 이길까?)
   option_a    text NOT NULL,
   option_b    text NOT NULL,
   hidden      boolean NOT NULL DEFAULT false, -- 긴급 숨김
