@@ -44,6 +44,12 @@ export default function InquiryButton() {
               placeholder="답장 받을 이메일 (선택)"
               className="mt-2 w-full rounded-xl border border-black/15 px-4 py-3 outline-none focus:border-black/50"
             />
+            <p className="mt-2 text-xs text-black/40">
+              문의 내용·이메일·IP는 답변에만 쓰고 답변 완료 30일 뒤 지워요. 만 14세 미만은 이메일을 남기지 말아 주세요.{' '}
+              <a href="/privacy" target="_blank" className="underline">
+                개인정보처리방침
+              </a>
+            </p>
             <div className="mt-4 flex justify-end gap-2">
               <button onClick={() => setOpen(false)} className="rounded-xl px-4 py-2 text-black/50 hover:bg-black/5">
                 취소

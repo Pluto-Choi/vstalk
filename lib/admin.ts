@@ -66,8 +66,8 @@ export async function getReported() {
 }
 
 export async function getInquiries() {
-  return sql<{ id: number; body: string; email: string | null; ip: string; created_at: Date }[]>`
-    SELECT id::int AS id, body, email, ip, created_at FROM inquiries ORDER BY created_at DESC LIMIT 50`
+  return sql<{ id: number; body: string; email: string | null; ip: string | null; created_at: Date; answered_at: Date | null }[]>`
+    SELECT id::int AS id, body, email, ip, created_at, answered_at FROM inquiries ORDER BY (answered_at IS NULL) DESC, created_at DESC LIMIT 50`
 }
 
 export async function getBlockedIps() {

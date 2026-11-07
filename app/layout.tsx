@@ -21,6 +21,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </div>
         </header>
         <main className="mx-auto max-w-4xl px-6 py-10">{children}</main>
+        <footer className="mx-auto max-w-4xl px-6 pb-10 text-sm text-black/40">
+          <Link href="/privacy" className="font-bold text-black/70 hover:underline">
+            개인정보처리방침
+          </Link>
+          <span className="ml-3">© VS톡</span>
+        </footer>
       </body>
     </html>
   )

@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { getAdminDays, getAdminLogs, getBlockedIps, getHourly, getInquiries, getReported } from '@/lib/admin'
-import { CommentActions, HideToggle, IpBlockForm, TopicForm, UnblockButton } from '@/components/AdminControls'
+import { AnsweredButton, CommentActions, HideToggle, IpBlockForm, TopicForm, UnblockButton } from '@/components/AdminControls'
 import HourlyChart from '@/components/HourlyChart'
 
 export const metadata = { title: '관리자 — VS톡', robots: { index: false, follow: false } }
@@ -132,8 +132,11 @@ async function Admin() {
             <ul className="max-h-80 divide-y divide-black/5 overflow-y-auto">
               {inquiries.map((q) => (
                 <li key={q.id} className="py-3 text-sm">
-                  <p className="text-xs text-black/40">
-                    {fmt(q.created_at)} · {q.email ?? '이메일 없음'} · {q.ip}
+                  <p className="flex items-center justify-between text-xs text-black/40">
+                    <span>
+                      {fmt(q.created_at)} · {q.email ?? '이메일 없음'} · {q.ip ?? 'IP 파기됨'}
+                    </span>
+                    {q.answered_at ? <span>답변 완료 {fmt(q.answered_at)} · 30일 뒤 파기</span> : <AnsweredButton id={q.id} />}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap">{q.body}</p>
                 </li>

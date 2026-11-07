@@ -109,3 +109,12 @@ export function UnblockButton({ ip }: { ip: string }) {
     </button>
   )
 }
+
+export function AnsweredButton({ id }: { id: number }) {
+  const { post, busy } = useAdminPost()
+  return (
+    <button disabled={busy} onClick={() => post('/api/admin/inquiries', { id })} className="rounded-lg border border-black/15 px-2 py-0.5 text-xs hover:bg-black/5">
+      답변 완료
+    </button>
+  )
+}

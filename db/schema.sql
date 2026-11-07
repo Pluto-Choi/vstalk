@@ -95,3 +95,7 @@ CREATE TABLE IF NOT EXISTS admin_logs (
   target      text,
   created_at  timestamptz NOT NULL DEFAULT now()
 );
+
+-- 개인정보 보관기한 (개인정보처리방침, 2026-11-07)
+ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS answered_at timestamptz;  -- 답변 완료 후 30일 뒤 파기
+ALTER TABLE inquiries ALTER COLUMN ip DROP NOT NULL;                    -- IP는 3개월 뒤 비움
