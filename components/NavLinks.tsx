@@ -10,6 +10,8 @@ const LINKS = [
 
 export default function NavLinks() {
   const pathname = usePathname()
+  // 관리자 화면(admin.vstalk.com)에선 사용자용 메뉴를 숨긴다 — 이 호스트에선 /·/ranking이 열리지 않음
+  if (pathname.startsWith('/admin')) return null
   return (
     <nav className="flex gap-1">
       {LINKS.map(({ href, label }) => (
