@@ -76,19 +76,13 @@ export async function vote(anonId: string, choice: Choice, ip: string) {
   return getTodayState(anonId)
 }
 
-/** 추천 토글: 있으면 지우고 없으면 넣는다 (한 문장 안에서 처리) */
-export async function toggleTopicLike(anonId: string) {
+/** 주제 추천: 한 번 누르면 취소할 수 없다 (11-08 세영님 결정, 댓글 추천은 토글 유지) */
+export async function likeTopic(anonId: string) {
   const topic = await getOpenTopic()
   if (!topic) return null
-  const [r] = await sql<{ liked: boolean }[]>`
-    WITH del AS (DELETE FROM topic_likes WHERE topic_date = ${topic.date} AND anon_id = ${anonId} RETURNING 1),
-    ins AS (
-      INSERT INTO topic_likes (topic_date, anon_id) SELECT ${topic.date}, ${anonId}
-      WHERE NOT EXISTS (SELECT 1 FROM del) ON CONFLICT DO NOTHING RETURNING 1
-    )
-    SELECT EXISTS (SELECT 1 FROM ins) AS liked`
+  await sql`INSERT INTO topic_likes (topic_date, anon_id) VALUES (${topic.date}, ${anonId}) ON CONFLICT DO NOTHING`
   const [c] = await sql<{ count: number }[]>`SELECT count(*)::int AS count FROM topic_likes WHERE topic_date = ${topic.date}`
-  return { liked: r.liked, likeCount: c.count }
+  return { liked: true, likeCount: c.count }
 }
 
 async function myVoteToday(anonId: string, date: string) {

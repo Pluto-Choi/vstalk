@@ -25,7 +25,8 @@ export default function VoteBox({ initial }: { initial: TodayState }) {
     setState(data)
   }
 
-  async function toggleLike() {
+  async function like() {
+    if (state.liked) return
     const res = await fetch('/api/like', { method: 'POST' })
     const data = await res.json()
     if (!res.ok) return alert(data.error)
@@ -57,9 +58,10 @@ export default function VoteBox({ initial }: { initial: TodayState }) {
         <div className="mt-6 flex items-center justify-between">
           <span className="text-sm text-black/50">{counts && `참여 ${total.toLocaleString()}명`}</span>
           <button
-            onClick={toggleLike}
+            onClick={like}
+            disabled={state.liked}
             className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
-              state.liked ? 'border-black bg-black text-white' : 'border-black/15 hover:border-black/40'
+              state.liked ? 'cursor-default border-black bg-black text-white' : 'border-black/15 hover:border-black/40'
             }`}
           >
             👍 추천 {state.likeCount.toLocaleString()}
