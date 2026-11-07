@@ -156,19 +156,17 @@ async function isActiveComment(id: number) {
   return c ?? null
 }
 
-export async function toggleCommentLike(anonId: string, id: number) {
+/** 댓글 추천: 한 번 누르면 취소할 수 없다 (11-08 세영님 결정) */
+export async function likeComment(anonId: string, id: number) {
   if (!(await isActiveComment(id))) return null
   const [r] = await sql<{ liked: boolean; likeCount: number }[]>`
-    WITH del AS (DELETE FROM comment_likes WHERE comment_id = ${id} AND anon_id = ${anonId} RETURNING 1),
-    ins AS (
-      INSERT INTO comment_likes (comment_id, anon_id) SELECT ${id}, ${anonId}
-      WHERE NOT EXISTS (SELECT 1 FROM del) ON CONFLICT DO NOTHING RETURNING 1
+    WITH ins AS (
+      INSERT INTO comment_likes (comment_id, anon_id) VALUES (${id}, ${anonId}) ON CONFLICT DO NOTHING RETURNING 1
     ),
     upd AS (
-      UPDATE comments SET like_count = like_count + (SELECT count(*) FROM ins) - (SELECT count(*) FROM del)
-      WHERE id = ${id} RETURNING like_count
+      UPDATE comments SET like_count = like_count + (SELECT count(*) FROM ins) WHERE id = ${id} RETURNING like_count
     )
-    SELECT EXISTS (SELECT 1 FROM ins) AS liked, (SELECT like_count FROM upd) AS "likeCount"`
+    SELECT true AS liked, (SELECT like_count FROM upd) AS "likeCount"`
   return r
 }
 

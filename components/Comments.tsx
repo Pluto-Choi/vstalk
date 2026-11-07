@@ -65,6 +65,7 @@ export default function Comments() {
   }
 
   async function like(c: CommentItem) {
+    if (c.liked) return
     const res = await fetch(`/api/comments/${c.id}/like`, { method: 'POST' })
     const data = await res.json()
     if (!res.ok) return alert(data.error)
@@ -137,7 +138,7 @@ export default function Comments() {
                 </div>
                 <p className="mt-2 break-words whitespace-pre-wrap">{c.body}</p>
                 <div className="mt-2 flex gap-3 text-sm">
-                  <button onClick={() => like(c)} className={c.liked ? 'font-semibold text-black' : 'text-black/45 hover:text-black'}>
+                  <button onClick={() => like(c)} disabled={c.liked} className={c.liked ? 'cursor-default font-semibold text-black' : 'text-black/45 hover:text-black'}>
                     👍 {c.likeCount}
                   </button>
                   {c.mine ? (
