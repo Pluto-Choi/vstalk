@@ -25,7 +25,7 @@ export default function InquiryButton() {
         onClick={() => setOpen(true)}
         className="rounded-full border border-black/15 bg-white px-6 py-3 text-base font-semibold text-black/70 shadow-sm transition hover:border-black/40 hover:text-black"
       >
-        💡 건의하기
+        건의하기
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setOpen(false)}>
