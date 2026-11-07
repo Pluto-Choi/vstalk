@@ -29,7 +29,7 @@ export function TopicForm({ date, q, a, b }: { date: string; q: string; a: strin
   const changed = question !== q || optA !== a || optB !== b
   return (
     <form
-      className="flex flex-wrap items-center gap-2"
+      className="flex max-w-md flex-wrap items-center gap-2"
       onSubmit={(e) => {
         e.preventDefault()
         post('/api/admin/topics', { date, q: question, a: optA, b: optB })

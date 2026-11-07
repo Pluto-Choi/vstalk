@@ -53,11 +53,11 @@ async function Admin() {
             <tr>
               <th className="py-2 font-medium">날짜</th>
               <th className="font-medium">주제</th>
-              <th className="text-right font-medium">방문자</th>
-              <th className="text-right font-medium">투표</th>
-              <th className="text-right font-medium">결과 %</th>
-              <th className="text-right font-medium">댓글</th>
-              <th className="text-right font-medium">추천</th>
+              <th className="pl-5 text-right font-medium whitespace-nowrap">방문자</th>
+              <th className="pl-5 text-right font-medium whitespace-nowrap">투표</th>
+              <th className="pl-5 text-right font-medium whitespace-nowrap">결과 %</th>
+              <th className="pl-5 text-right font-medium whitespace-nowrap">댓글</th>
+              <th className="pl-5 text-right font-medium whitespace-nowrap">추천</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/5">
@@ -83,11 +83,11 @@ async function Admin() {
                       <span className="text-black/30">미등록 (휴무)</span>
                     )}
                   </td>
-                  <td className="text-right tabular-nums">{d.stats?.visitors ?? '–'}</td>
-                  <td className="text-right tabular-nums">{d.stats ? total : '–'}</td>
-                  <td className="text-right tabular-nums whitespace-nowrap">{pa === null ? '–' : `${pa} : ${100 - pa}`}</td>
-                  <td className="text-right tabular-nums">{d.stats?.comments ?? '–'}</td>
-                  <td className="text-right tabular-nums">{d.stats?.likes ?? '–'}</td>
+                  <td className="pl-5 text-right tabular-nums whitespace-nowrap">{d.stats?.visitors ?? '–'}</td>
+                  <td className="pl-5 text-right tabular-nums whitespace-nowrap">{d.stats ? total : '–'}</td>
+                  <td className="pl-5 text-right tabular-nums whitespace-nowrap">{pa === null ? '–' : `${pa} : ${100 - pa}`}</td>
+                  <td className="pl-5 text-right tabular-nums whitespace-nowrap">{d.stats?.comments ?? '–'}</td>
+                  <td className="pl-5 text-right tabular-nums whitespace-nowrap">{d.stats?.likes ?? '–'}</td>
                 </tr>
               )
             })}
