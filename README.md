@@ -6,7 +6,7 @@
 1. WSL Ubuntu에서 DB 켜기: `sudo service postgresql start` (WSL이 꺼지면 같이 꺼짐)
 2. `.env.local`
    ```
-   DATABASE_URL=postgres://postgres:postgres@localhost:5432/vstoday
+   DATABASE_URL=postgres://postgres:postgres@localhost:5432/vstalk
    ADMIN_LOCAL=1
    ```
 3. `npm run db:init` (스키마) 또는 `npm run db:seed` (스키마 + 예시 주제/투표)
