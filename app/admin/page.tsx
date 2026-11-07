@@ -128,7 +128,7 @@ async function Admin() {
       </Card>
 
       <div className="grid grid-cols-2 gap-6">
-        <Card title="④ 문의사항" note={`${inquiries.length}건`}>
+        <Card title="④ 건의사항" note={`${inquiries.length}건`}>
           {inquiries.length ? (
             <ul className="max-h-80 divide-y divide-black/5 overflow-y-auto">
               {inquiries.map((q) => (
@@ -137,14 +137,14 @@ async function Admin() {
                     <span>
                       {fmt(q.created_at)} · {q.email ?? '이메일 없음'} · {q.ip ?? 'IP 파기됨'}
                     </span>
-                    {q.answered_at ? <span>답변 완료 {fmt(q.answered_at)} · 30일 뒤 파기</span> : <AnsweredButton id={q.id} />}
+                    {q.answered_at ? <span>처리 완료 {fmt(q.answered_at)} · 30일 뒤 파기</span> : <AnsweredButton id={q.id} />}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap">{q.body}</p>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-black/40">문의가 없어요</p>
+            <p className="text-sm text-black/40">건의가 없어요</p>
           )}
         </Card>
 

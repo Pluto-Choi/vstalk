@@ -195,10 +195,10 @@ export async function reportComment(anonId: string, id: number, ip: string) {
   return { ok: true }
 }
 
-/** 문의: 같은 IP 하루 1회 */
+/** 건의: 같은 IP 하루 1회 (안내 문구는 없앴지만 도배 방지로 서버 제한은 유지) */
 export async function addInquiry(body: string, email: string | null, ip: string) {
   const [recent] = await sql`SELECT 1 FROM inquiries WHERE ip = ${ip} AND created_at > now() - interval '1 day'`
-  if (recent) return { error: '문의는 하루에 한 번만 보낼 수 있어요' }
+  if (recent) return { error: '건의는 하루에 한 번만 보낼 수 있어요' }
   await sql`INSERT INTO inquiries (body, email, ip) VALUES (${body}, ${email}, ${ip})`
   return { ok: true }
 }
