@@ -3,7 +3,7 @@ import { cacheLife } from 'next/cache'
 import { getRanking } from '@/lib/data'
 import ResultBar from '@/components/ResultBar'
 
-export const metadata = { title: '순위 — VS Today' }
+export const metadata = { title: '순위 — VS톡' }
 
 const MEDALS = ['🥇', '🥈', '🥉']
 

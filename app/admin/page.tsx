@@ -4,7 +4,7 @@ import { getAdminDays, getAdminLogs, getBlockedIps, getHourly, getInquiries, get
 import { CommentActions, HideToggle, IpBlockForm, TopicForm, UnblockButton } from '@/components/AdminControls'
 import HourlyChart from '@/components/HourlyChart'
 
-export const metadata = { title: '관리자 — VS Today', robots: { index: false, follow: false } }
+export const metadata = { title: '관리자 — VS톡', robots: { index: false, follow: false } }
 
 const DAY_LABEL: Record<number, string> = { [-1]: '어제', 0: '오늘', 1: '내일', 2: '모레', 3: '글피' }
 const fmt = (d: Date) => d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })

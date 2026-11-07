@@ -1,4 +1,4 @@
--- VS Today v1 스키마 (DESIGN.md 4장)
+-- VS톡 v1 스키마 (DESIGN.md 4장)
 
 CREATE TABLE IF NOT EXISTS topics (
   date        date PRIMARY KEY,               -- KST 날짜

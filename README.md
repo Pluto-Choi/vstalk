@@ -1,4 +1,4 @@
-# VS Today
+# VS톡 (VS TALK)
 
 매일 하나의 VS 투표 사이트. 설계는 [DESIGN.md](./DESIGN.md).
 
