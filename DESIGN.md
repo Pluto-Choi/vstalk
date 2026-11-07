@@ -143,7 +143,7 @@
 - **익명 ID:** 첫 방문 시 `proxy.ts`가 UUID를 httpOnly 쿠키로 발급(1년)
 - **오늘의 VS 결정:** 서버에서 현재 KST 날짜로 `topics` 조회 → 없거나 hidden이면 블러 화면. 자정 교체에 별도 스케줄러 불필요(날짜가 바뀌면 조회 결과가 바뀜). 지난 날짜는 투표 API가 거부 → 결과 자동 고정
 - **투표:** INSERT … ON CONFLICT DO NOTHING → 성공 시 % 반환, 이미 투표했으면 기존 선택 반환
-- **추천 토글:** INSERT 시도 → 충돌이면 DELETE. v1은 count를 매번 집계, v2는 Redis 원자적 연산(SADD/SREM 결과로 INCR/DECR)으로 연타·동시요청 꼬임 방지
+- **추천(취소 불가, 11-08~):** INSERT … ON CONFLICT DO NOTHING. v1은 count를 매번 집계, v2는 Redis 원자적 연산(SADD 결과로 INCR)으로 연타·동시요청 꼬임 방지
 - **댓글 노출:** 투표 안 한 사람에겐 API가 댓글 자체를 내려주지 않음(화면 숨김만으론 우회 가능)
 - **삭제:** status=deleted + deleted_at 기록, 원문 보존, 목록엔 "삭제된 댓글입니다"
 - **순위:** 지난 VS 중 topic_likes 누적 상위 3 → 결과 %와 함께. 캐시 60초

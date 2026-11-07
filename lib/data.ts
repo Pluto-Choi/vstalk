@@ -76,7 +76,7 @@ export async function vote(anonId: string, choice: Choice, ip: string) {
   return getTodayState(anonId)
 }
 
-/** 주제 추천: 한 번 누르면 취소할 수 없다 (11-08 세영님 결정, 댓글 추천은 토글 유지) */
+/** 주제 추천: 한 번 누르면 취소할 수 없다 (11-08 세영님 결정, 댓글 추천도 동일) */
 export async function likeTopic(anonId: string) {
   const topic = await getOpenTopic()
   if (!topic) return null
